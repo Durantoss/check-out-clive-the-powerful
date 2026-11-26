@@ -4,5 +4,18 @@
   "createdAt": "2026-11-26T22:53:19.002Z",
   "filename": "a2dee3e5-1fb0-432c-9721-1bdb8cd70098.json",
   "geminiStarted": false,
-  "messages": []
+  "messages": [
+    {
+      "id": "f6fe78bd-515b-4200-b9a4-10a6a3727a16",
+      "role": "user",
+      "content": "Check out Clive_The_Powerful",
+      "status": "pending",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-11-26T22:54:14.113Z",
+      "sender": "ios",
+      "is_cancelled": false
+    }
+  ]
 }
