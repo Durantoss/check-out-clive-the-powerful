@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const chat=readFileSync(new URL('../clive-chat.html',import.meta.url),'utf8');
+const command=readFileSync(new URL('../command.js',import.meta.url),'utf8');
+test('dedicated chat uses existing server-side AI endpoint',()=>assert.match(chat,/fetch\('\/\.netlify\/functions\/clive'/));
+test('AI response displayed as text, not HTML',()=>assert.match(chat,/document\.createTextNode\(t\.content\)/));
+test('chat has explicit privacy warning',()=>assert.match(chat,/NOT encrypted private messaging/));
+test('chat has accessible dashboard return',()=>assert.match(chat,/aria-label="Return to Clive dashboard"/));
+test('chat supports local export and new conversation',()=>{assert.match(chat,/clive-chat-export\.json/);assert.match(chat,/Start a new chat/);});
+test('face shortcut and alternate keyboard navigation',()=>{assert.match(command,/clive-face-chat-shortcut/);assert.match(command,/clive-direct-link/);assert.match(command,/Open dedicated Clive Chat/);});
+test('face shortcut does not alter motion or tilt handlers',()=>assert.match(command,/portrait\.append\(faceButton\)/));

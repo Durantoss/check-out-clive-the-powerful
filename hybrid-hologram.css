@@ -1,0 +1,38 @@
+/* Clive Hybrid Mesh + Hologram — non-destructive visual upgrade */
+:root{--clive-magenta:#ff37d5;--clive-cyan:#27f2ff;--clive-orange:#ff8c3a}
+body{background:radial-gradient(ellipse at 51% 35%,#271046 0%,transparent 47%),radial-gradient(ellipse at 70% 50%,#042e4b 0%,transparent 56%),#02030c!important;color:#f3eaff}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#6ceeff08 6px),linear-gradient(90deg,transparent 48%,#f53ac20a 50%,transparent 52%);animation:clive-scan 18s linear infinite}
+@keyframes clive-scan{to{background-position:0 180px,0 0}}
+#portrait{filter:drop-shadow(-8px 0 25px #00eaff55) drop-shadow(8px 0 27px #ff27d055);isolation:isolate}
+#portrait::before{content:"";position:absolute;inset:8% 13%;border:1px solid #2deeff30;background:repeating-linear-gradient(90deg,transparent 0 32px,#45d8ff12 33px),repeating-linear-gradient(0deg,transparent 0 32px,#e83cff0e 33px);mask-image:radial-gradient(ellipse,black 30%,transparent 73%);pointer-events:none;animation:clive-grid 9s ease-in-out infinite alternate}
+/* Legacy scan beam removed: Clive Alive uses ambient projection glow instead. */
+
+@keyframes clive-grid{to{opacity:.35;transform:scale(1.025)}}
+header h1,.hero-title,h2{color:#ffb5f2!important;text-shadow:0 0 17px #ff38d080,0 0 35px #5f2dff55!important}
+#nav .active,.filters .active{color:#ff9dec!important;border-color:#ff39d0!important;text-shadow:0 0 12px #ff39d0}
+.rail,.holo,.work-surface,.card{box-shadow:inset 0 0 22px #1bcff010,0 0 20px #ed34d00d!important}
+button.active{border-color:#ff3dcc!important}
+button:focus-visible,input:focus-visible{outline-color:#ffbd5d}
+@media(max-width:640px){#portrait{inset:110px 0 auto;height:60svh;opacity:.88}#portrait::after{left:5%;right:5%}}
+@media(prefers-reduced-motion:reduce){body::after,#portrait::before,#portrait::after{animation:none!important}}
+
+@media (max-width: 760px), (pointer: coarse) and (max-height: 600px) {
+  html { background: #000; }
+  body { background: #000 !important; }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -24px;
+    z-index: -1;
+    pointer-events: none;
+    background: #000 url("/assets/data-abyss.webp") center / 100% 100% no-repeat;
+    animation: none;
+    translate: var(--abyss-offset, 0px 0px);
+  }
+  body::after, .dash .holo-grid::before { display: none; }
+  .dash .holo-grid { isolation: auto; background: transparent; border-color: transparent; }
+  #boot { background: #000 url("/assets/data-abyss.webp") center / 100% 100% no-repeat; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { translate: none; }
+}

@@ -1,0 +1,44 @@
+.dash .holo-grid{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,2.8fr) minmax(130px,1fr);grid-template-rows:repeat(4,minmax(58px,auto)) auto;align-items:stretch;background:#020306;gap:8px;padding:12px;border:1px solid #534678}
+.dash .holo-grid #portrait{grid-area:1/2/6/3;align-self:stretch;aspect-ratio:auto;min-height:360px}
+.dash .holo-grid .station{border:1px solid #386f89;border-left:3px solid var(--signal,#69eaff);background:linear-gradient(100deg,#102432,#090914);text-align:left;padding:10px 14px;min-width:0;height:100%;white-space:normal;border-radius:3px}
+.station strong,.station small{display:block}.station strong{color:#edfcff;font-size:clamp(14px,1.25vw,20px)}.station small{color:#a8c2d6;margin-top:4px}
+.station:nth-of-type(even){--signal:#ec63ee}.console-card{margin:12px 0;padding:16px;border:1px solid #34546b;background:#0a131e;border-radius:8px;overflow-wrap:anywhere}
+.console-card label,.console-card article{display:block;margin:.75em 0}.console-card input:not([type=checkbox]),.console-card select,.console-card textarea{max-width:100%;box-sizing:border-box;background:#101e2b;color:#e9faff;border:1px solid #50748a;padding:9px;border-radius:4px}.console-card textarea{display:block;width:100%;min-height:72px}.console-card button{margin:3px;min-height:42px}.console-card a{color:#88e9ff}.console-card article{border-top:1px solid #324651;padding-top:.65em}.console-card output{display:block;color:#ace4da;white-space:pre-wrap}.console-card p{line-height:1.5}.console-card h3{margin-top:0}
+@media(max-width:760px){.dash .holo-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:7px;padding:6px}.dash .holo-grid #portrait{grid-area:1/1/2/3;min-height:0;height:clamp(260px,46svh,480px)}.dash .holo-grid .station{grid-area:auto!important}.dash .holo-grid .station:last-child{grid-column:1/-1!important}}
+@media(prefers-reduced-motion:no-preference){body[data-reaction=Hype] #portrait{filter:drop-shadow(0 0 10px #3ac1e3)}body[data-reaction="Full Chaos"] #portrait{animation:clive-glow 2s ease-in-out 2 alternate}@keyframes clive-glow{to{filter:drop-shadow(0 0 18px #cc34ea) saturate(1.4)}}}
+
+/* The data walls sit on their own plane behind the interactive stations. */
+.dash .holo-grid {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #000;
+}
+.dash .holo-grid::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -9px;
+  height: auto;
+  grid-area: auto;
+  z-index: -1;
+  pointer-events: none;
+  background: #000 url("/assets/data-abyss.webp") center / 100% 100% no-repeat;
+  translate: var(--abyss-offset, 0px 0px);
+}
+.dash .holo-grid #portrait { mix-blend-mode: screen; }
+.dash .holo-grid .station {
+  height: auto;
+  align-self: end;
+  background: linear-gradient(105deg, #06151bee, #06151b94);
+}
+@media (min-width: 761px) {
+  .dash .holo-grid { min-height: clamp(460px, 66svh, 760px); }
+}
+@media (max-width: 760px) {
+  .dash .holo-grid::before { bottom: auto; height: calc(clamp(260px, 46svh, 480px) + 18px); }
+  .dash .holo-grid .station { align-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash .holo-grid::before { translate: none; }
+}
